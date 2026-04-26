@@ -1,0 +1,12 @@
+services:
+  backapp:
+    image: back-app:latest
+    environment:
+      APP_DEFAULT_MESSAGE: "New default message"
+  
+  frontapp:  
+    image: front-app:latest
+    ports:
+      - "8080:8080"
+    environment:
+      BACK_URL: http://backapp:8080
